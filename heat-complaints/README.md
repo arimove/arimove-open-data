@@ -2,7 +2,18 @@
 
 `2016-17 to 2025-26` · `2,445,429 deduplicated complaints` · `171,942 buildings` · `Snapshot: Nov 16, 2026` · `MIT / CC BY 4.0`
 
-Open data, reproducible Python scripts, and charts behind [Ten winters of NYC heat and hot water complaints](https://arimove.com/nyc-heat-complaints), where you can also look up the ten-year record for any NYC address.
+## Why this dataset exists
+
+If you are renting in New York City or reporting on winter heating failures, raw HPD 311 logs are tricky to interpret on their own. One complaint can generate multiple rows, ~2% of records point to retired tax-lot IDs, six late-December outage days have near-zero intake, and a September 2021 rule change altered how anonymous apartment numbers are recorded.
+
+This folder cleans ten winters of HPD heat and hot water complaints (`ygpa-z7cr`), joins them to residential building records from PLUTO (`64uk-42ks`) and daily Central Park temperatures from NOAA (`USW00094728`), and answers four practical questions:
+
+1. Are heat complaints climbing faster than cold weather explains?
+2. Does a building's heat record last winter predict this winter?
+3. Are high-complaint buildings driven by one persistent caller or many apartments?
+4. Why do the first cold nights of October and November trigger far more complaints than identical temperatures in January?
+
+Use the flat CSVs below for your own analysis or reporting, or look up any individual NYC street address at [arimove.com/nyc-heat-complaints](https://arimove.com/nyc-heat-complaints).
 
 ## What the data shows
 
