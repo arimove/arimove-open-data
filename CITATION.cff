@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+type: dataset
+title: "Arimove Open Data: NYC Housing Datasets"
+message: "If you use these datasets, derived tables, or scripts, please cite this repository using the metadata below."
+version: "2026.11.16"
+date-released: "2026-12-01"
+authors:
+  - name: "Arimove"
+    website: "https://arimove.com"
+repository-code: "https://github.com/arimove/arimove-open-data"
+url: "https://arimove.com/nyc-heat-complaints"
+license: CC-BY-4.0
+keywords:
+  - nyc
+  - housing
+  - "311"
+  - hpd
+  - heat-complaints
+  - pluto
+  - weather
+  - civic-data
+  - open-data
+references:
+  - type: dataset
+    title: "Housing Maintenance Code Complaints and Problems (ygpa-z7cr)"
+    authors:
+      - name: "NYC Department of Housing Preservation and Development"
+    url: "https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Complaints-and-Problems/ygpa-z7cr"
+  - type: dataset
+    title: "Primary Land Use Tax Lot Output (PLUTO, 64uk-42ks)"
+    authors:
+      - name: "NYC Department of City Planning"
+    url: "https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks"
+  - type: dataset
+    title: "Buildings Subject to HPD Jurisdiction (kj4p-ruqc)"
+    authors:
+      - name: "NYC Department of Housing Preservation and Development"
+    url: "https://data.cityofnewyork.us/Housing-Development/Buildings-Subject-to-HPD-Jurisdiction/kj4p-ruqc"
+  - type: dataset
+    title: "Global Historical Climatology Network Daily Summaries, Central Park Station (USW00094728)"
+    authors:
+      - name: "NOAA National Centers for Environmental Information"
+    url: "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728"

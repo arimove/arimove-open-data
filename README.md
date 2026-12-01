@@ -1,22 +1,46 @@
-# Arimove open data
+# Arimove Open Data
 
-The scripts and derived figures behind the data pieces on [arimove.com](https://arimove.com), so anyone can check the numbers or reuse them.
+[![Validate derived data](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml/badge.svg)](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml)
 
-| Piece | What is here | Read it |
-|---|---|---|
-| Ten winters of NYC heat and hot water complaints | Fetch and analysis scripts, every figure as JSON | [arimove.com/nyc-heat-complaints](https://arimove.com/nyc-heat-complaints) |
+Reproducible analysis scripts, tidy derived CSV/JSON datasets, and charts behind the New York City housing analyses on [arimove.com](https://arimove.com).
+Raw downloads are not stored in this repository; each dataset folder includes a script that fetches the public source files again.
 
-Each folder has its own README with the sources, the exact queries, the definitions and the known problems with the data.
+## Datasets
 
-## Sources
+| Dataset | Coverage | Snapshot | Formats | Update cadence | Article & Lookup |
+|---|---|---|---|---|---|
+| [Ten winters of NYC heat and hot water complaints](heat-complaints/) | 2016-17 to 2025-26 | 2026-11-16 | 10 CSVs, JSON, PNG | Annual (post-winter) | [arimove.com/nyc-heat-complaints](https://arimove.com/nyc-heat-complaints) |
 
-Everything starts from public data: NYC Open Data (HPD complaints, PLUTO, HPD's building list) and NOAA daily weather for Central Park. Raw downloads are not kept in this repo; the fetch scripts get them again.
+![NYC heat and hot water complaints across ten winters](heat-complaints/charts/ten_winters_trend.png)
 
-## Using this
+*Deduplicated NYC 311/HPD heat and hot water complaints across ten legal heat seasons (Oct 1 to May 31) compared against weather-adjusted expectations from NOAA Central Park temperatures. Full tables, codebook, and methodology live in [`heat-complaints/`](heat-complaints/).*
 
-Code is under the [MIT License](LICENSE). The derived figures in each folder's `derived/` directory are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE-DATA](LICENSE-DATA)): use them anywhere, with a link to the page they came from.
+## Quick start
+
+Load any derived CSV directly from GitHub without cloning:
+
+```python
+import pandas as pd
+winters = pd.read_csv("https://raw.githubusercontent.com/arimove/arimove-open-data/main/heat-complaints/derived/winters.csv")
+```
+
+Run the stdlib validation suite after cloning:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Licensing
+
+Code is licensed under the [MIT License](LICENSE). Derived aggregate files (CSV and JSON), package metadata, and charts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE-DATA](LICENSE-DATA)): reuse them anywhere with attribution and a link to the source page.
 
 Found a mistake? Open an issue or write to hey@arimove.com.
+
+## How to cite
+
+Use GitHub's "Cite this repository" button (powered by [`CITATION.cff`](CITATION.cff)), or cite as:
+
+> Arimove. (2026). *Arimove Open Data: NYC Housing Datasets* (Version 2026.11.16) [Data set]. GitHub. https://github.com/arimove/arimove-open-data
 
 ## Disclaimers
 
@@ -26,4 +50,4 @@ Found a mistake? Open an issue or write to hey@arimove.com.
 
 ## About Arimove
 
-Ari is an AI that does the New York City apartment hunt for a renter: finds places, texts the brokers and books the viewings. Arimove is not a broker. [arimove.com](https://arimove.com)
+Ari is an AI that does the New York City apartment hunt for a renter: finds places, texts the brokers, and books the viewings. Arimove is not a broker. [arimove.com](https://arimove.com)

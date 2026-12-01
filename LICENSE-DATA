@@ -1,8 +1,8 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-The derived aggregate files in each folder's derived/ directory (compilation, schema, and derived figures created by Arimove) are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+The derived aggregate files (.csv, .json) in each dataset's derived/ directory, package metadata (datapackage.json), and charts (.png) in charts/ (compilation, schema, derived figures, and visualizations created by Arimove) are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
 
   Summary:    https://creativecommons.org/licenses/by/4.0/
   Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
-This license applies only to Arimove's original derived compilation and does not assert copyright over underlying public data from NYC Open Data (NYC Department of Housing Preservation and Development, NYC Department of City Planning) or U.S. federal public-domain weather records from NOAA NCEI (17 U.S.C. § 105).
+This license applies only to Arimove's original derived compilation and charts and does not assert copyright over underlying public data from NYC Open Data (NYC Department of Housing Preservation and Development, NYC Department of City Planning) or U.S. federal public-domain weather records from NOAA NCEI (17 U.S.C. § 105).

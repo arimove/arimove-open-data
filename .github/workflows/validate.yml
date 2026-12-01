@@ -1,0 +1,30 @@
+name: Validate data and scripts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax check Python scripts
+        run: |
+          python3 -m py_compile \
+            heat-complaints/fetch.py \
+            heat-complaints/load.py \
+            heat-complaints/analyze.py \
+            heat-complaints/export_csv.py \
+            heat-complaints/render_charts.py \
+            tests/test_derived.py
+      - name: Verify deterministic CSV export
+        run: python3 -I heat-complaints/export_csv.py --check
+      - name: Run derived data validation tests
+        run: python3 -m unittest discover -s tests -v

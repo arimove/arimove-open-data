@@ -1,0 +1,931 @@
+{
+  "profile": "tabular-data-package",
+  "name": "nyc-heat-complaints",
+  "title": "Ten winters of NYC heat and hot water complaints (2016-17 to 2025-26)",
+  "description": "Derived aggregate tables from 2,445,429 deduplicated NYC 311/HPD heat and hot water complaints (2,272,520 across ten full Oct-May winters), 171,942 non-NYCHA 3+ unit PLUTO tax lots, and NOAA Central Park daily temperatures. Snapshot pulled 2026-11-16.",
+  "version": "2026.11.16",
+  "homepage": "https://arimove.com/nyc-heat-complaints",
+  "contributors": [
+    {
+      "title": "Arimove",
+      "path": "https://arimove.com",
+      "role": "author"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "keywords": [
+    "nyc",
+    "housing",
+    "311",
+    "hpd",
+    "heat",
+    "hot-water",
+    "pluto",
+    "weather",
+    "civic-data"
+  ],
+  "sources": [
+    {
+      "title": "NYC HPD Housing Maintenance Code Complaints and Problems (ygpa-z7cr)",
+      "path": "https://data.cityofnewyork.us/resource/ygpa-z7cr"
+    },
+    {
+      "title": "NYC DCP PLUTO Primary Land Use Tax Lot Output (64uk-42ks)",
+      "path": "https://data.cityofnewyork.us/resource/64uk-42ks"
+    },
+    {
+      "title": "NYC HPD Buildings Subject to HPD Jurisdiction (kj4p-ruqc)",
+      "path": "https://data.cityofnewyork.us/resource/kj4p-ruqc"
+    },
+    {
+      "title": "NOAA NCEI Daily Summaries, Central Park Station (USW00094728)",
+      "path": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728"
+    }
+  ],
+  "resources": [
+    {
+      "name": "winters",
+      "title": "Ten winters of NYC heat and hot water complaints (2016-17 to 2025-26)",
+      "description": "One row per NYC legal heat season (Oct 1 to May 31), joining citywide complaint totals, Central Park weather metrics, PLUTO building coverage, and weather-adjusted counterfactuals.",
+      "path": "derived/winters.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2198,
+      "hash": "a3ca67a14f41019b2cacadab06d7d99f94f91b5f9ecb963c2b783ee33de115a3",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Heat season label (Oct 1 through May 31, e.g. 2025-26)",
+            "unit": "heat season"
+          },
+          {
+            "name": "winter_start_year",
+            "type": "integer",
+            "description": "Calendar year in which the Oct 1 heat season starts",
+            "unit": "year"
+          },
+          {
+            "name": "complaints",
+            "type": "integer",
+            "description": "Deduplicated citywide heat and hot water complaints in the heat season",
+            "unit": "complaints"
+          },
+          {
+            "name": "lots_complaining",
+            "type": "integer",
+            "description": "Distinct valid BBL tax lots with at least one complaint",
+            "unit": "tax lots"
+          },
+          {
+            "name": "hdd",
+            "type": "integer",
+            "description": "Central Park heating degree days (base 65 degF) summed across Oct 1 to May 31",
+            "unit": "degF-days"
+          },
+          {
+            "name": "complaints_per_hdd",
+            "type": "number",
+            "description": "Total complaints divided by heating degree days",
+            "unit": "complaints/HDD"
+          },
+          {
+            "name": "weather_adjusted_expected",
+            "type": "integer",
+            "description": "Counterfactual complaints expected given this winter daily lows at the other nine winters temperature response",
+            "unit": "complaints"
+          },
+          {
+            "name": "weather_adjusted_actual",
+            "type": "integer",
+            "description": "Actual complaints on non-gap heat-season days with valid NOAA temperatures",
+            "unit": "complaints"
+          },
+          {
+            "name": "weather_adjusted_ratio",
+            "type": "number",
+            "description": "Ratio of weather_adjusted_actual to weather_adjusted_expected",
+            "unit": "ratio"
+          },
+          {
+            "name": "days_low_le_32",
+            "type": "integer",
+            "description": "Heat-season days with Central Park daily low <= 32 degF",
+            "unit": "days"
+          },
+          {
+            "name": "days_low_lt_20",
+            "type": "integer",
+            "description": "Heat-season days with Central Park daily low < 20 degF",
+            "unit": "days"
+          },
+          {
+            "name": "coldest_low_f",
+            "type": "integer",
+            "description": "Lowest Central Park daily minimum temperature during the heat season",
+            "unit": "degF"
+          },
+          {
+            "name": "missing_temp_days",
+            "type": "integer",
+            "description": "Heat-season days missing NOAA Central Park temperature observations",
+            "unit": "days"
+          },
+          {
+            "name": "lot_days",
+            "type": "integer",
+            "description": "Distinct (BBL, date) pairs with at least one complaint",
+            "unit": "lot-days"
+          },
+          {
+            "name": "lot_days_per_hdd",
+            "type": "number",
+            "description": "Distinct complaining lot-days divided by heating degree days",
+            "unit": "lot-days/HDD"
+          },
+          {
+            "name": "no_bbl_complaints",
+            "type": "integer",
+            "description": "Complaints missing a valid 10-digit NYC BBL (counted in citywide totals only)",
+            "unit": "complaints"
+          },
+          {
+            "name": "pct_matched_pluto",
+            "type": "number",
+            "description": "Share of complaints whose BBL matches a PLUTO lot with >= 1 residential unit",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_in_3plus",
+            "type": "number",
+            "description": "Share of complaints on non-NYCHA PLUTO lots with >= 3 residential units",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_nycha_lots",
+            "type": "number",
+            "description": "Share of complaints on PLUTO lots owned by NYCHA",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_1_2_unit_lots",
+            "type": "number",
+            "description": "Share of complaints on non-NYCHA PLUTO lots with 1 or 2 residential units",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_building_wide",
+            "type": "number",
+            "description": "Share of complaints marked BUILDING-WIDE in unit_type",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_anonymous",
+            "type": "number",
+            "description": "Share of complaints flagged anonymous by HPD",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_with_apartment",
+            "type": "number",
+            "description": "Share of complaints carrying a normalized apartment label",
+            "unit": "percent"
+          },
+          {
+            "name": "lots_3plus_complaining",
+            "type": "integer",
+            "description": "Count of non-NYCHA 3+ unit PLUTO lots with at least one complaint",
+            "unit": "tax lots"
+          },
+          {
+            "name": "pct_lots_3plus_complaining",
+            "type": "number",
+            "description": "Share of all 171,942 non-NYCHA 3+ unit lots with at least one complaint",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_lots_6plus_complaining",
+            "type": "number",
+            "description": "Share of all 67,942 non-NYCHA 6+ unit lots with at least one complaint",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_units_3plus_in_complaining_lots",
+            "type": "number",
+            "description": "Share of apartments in non-NYCHA 3+ unit lots located in a complaining lot",
+            "unit": "percent"
+          },
+          {
+            "name": "median_per_complaining_lot",
+            "type": "number",
+            "description": "Median complaints per complaining tax lot",
+            "unit": "complaints"
+          },
+          {
+            "name": "mean_per_complaining_lot",
+            "type": "number",
+            "description": "Mean complaints per complaining tax lot",
+            "unit": "complaints"
+          },
+          {
+            "name": "apartments_filing_50plus",
+            "type": "integer",
+            "description": "Distinct normalized (BBL, apartment) pairs filing 50+ complaints in the winter",
+            "unit": "apartments"
+          },
+          {
+            "name": "complaints_from_apartments_filing_50plus",
+            "type": "integer",
+            "description": "Total complaints filed by apartments with 50+ complaints in the winter",
+            "unit": "complaints"
+          },
+          {
+            "name": "most_from_one_apartment",
+            "type": "integer",
+            "description": "Maximum complaints filed by a single normalized apartment in the winter",
+            "unit": "complaints"
+          }
+        ]
+      }
+    },
+    {
+      "name": "persistence-by-count",
+      "title": "Next-winter complaint odds by prior-winter complaint count band",
+      "description": "Pooled year-to-year persistence for all 171,942 non-NYCHA 3+ unit tax lots, grouped by prior-winter complaint count band across the last 4 pairs (2021-22 to 2025-26) and all 9 pairs (2016-17 to 2025-26).",
+      "path": "derived/persistence_by_count.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1204,
+      "hash": "82f879f931d2d7532b688029bf01f0d75b99869897e92f8dd0d2c881ed730ebc",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Pooling window: last_4_pairs (2021-22 to 2025-26) or all_9_pairs (2016-17 to 2025-26)",
+            "unit": "category"
+          },
+          {
+            "name": "winter_pairs",
+            "type": "string",
+            "description": "Span of consecutive winter pairs included in the pool",
+            "unit": "heat seasons"
+          },
+          {
+            "name": "prior_complaints_band",
+            "type": "string",
+            "description": "Prior-winter complaint count band (0, 1, 2-4, 5-9, 10-24, 25-49, 50+)",
+            "unit": "complaints"
+          },
+          {
+            "name": "avg_lots_per_pair",
+            "type": "integer",
+            "description": "Average number of non-NYCHA 3+ unit lots in this band per consecutive winter pair",
+            "unit": "tax lots"
+          },
+          {
+            "name": "pct_any_next",
+            "type": "number",
+            "description": "Pooled share of lots receiving >= 1 complaint in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_ge5_next",
+            "type": "number",
+            "description": "Pooled share of lots receiving >= 5 complaints in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_ge10_next",
+            "type": "number",
+            "description": "Pooled share of lots receiving >= 10 complaints in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "min_pct_any_next",
+            "type": "number",
+            "description": "Lowest single-pair share with >= 1 complaint next winter across pairs in the pool",
+            "unit": "percent"
+          },
+          {
+            "name": "max_pct_any_next",
+            "type": "number",
+            "description": "Highest single-pair share with >= 1 complaint next winter across pairs in the pool",
+            "unit": "percent"
+          },
+          {
+            "name": "min_pct_ge10_next",
+            "type": "number",
+            "description": "Lowest single-pair share with >= 10 complaints next winter across pairs in the pool",
+            "unit": "percent"
+          },
+          {
+            "name": "max_pct_ge10_next",
+            "type": "number",
+            "description": "Highest single-pair share with >= 10 complaints next winter across pairs in the pool",
+            "unit": "percent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "persistence-by-rate",
+      "title": "Next-winter complaint odds by prior-winter complaints per apartment (6+ unit lots)",
+      "description": "Year-to-year persistence normalized by building size (complaints per apartment) for 6+ unit non-NYCHA lots, overall, excluding condos/co-ops, and within each size band.",
+      "path": "derived/persistence_by_rate.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2205,
+      "hash": "be6e96379a7948ea99e22cc5c1f9dc704c225b0b37637e55a5184d97f7f83bb8",
+      "schema": {
+        "fields": [
+          {
+            "name": "segment",
+            "type": "string",
+            "description": "Building subset and pooling window (all_6plus_last4, all_6plus_all9, 6plus_excl_condo_coop_last4, or size_*_last4)",
+            "unit": "category"
+          },
+          {
+            "name": "prior_rate_band",
+            "type": "string",
+            "description": "Prior-winter complaints per residential unit band (0, under 0.1, 0.1-0.25, 0.25-0.5, 0.5-1, 1+)",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "lot_winters",
+            "type": "integer",
+            "description": "Total lot-winter observations in this segment and prior rate band",
+            "unit": "lot-winters"
+          },
+          {
+            "name": "pct_any_next",
+            "type": "number",
+            "description": "Share of lot-winters with any complaint (> 0) in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_ge_0_25_next",
+            "type": "number",
+            "description": "Share of lot-winters with >= 0.25 complaints per apartment in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_ge_0_50_next",
+            "type": "number",
+            "description": "Share of lot-winters with >= 0.50 complaints per apartment in the following winter",
+            "unit": "percent"
+          },
+          {
+            "name": "median_next_rate",
+            "type": "number",
+            "description": "Median complaints per apartment in the following winter",
+            "unit": "complaints/apartment"
+          }
+        ]
+      }
+    },
+    {
+      "name": "temperature-bands",
+      "title": "Daily heat complaints by 5 degF Central Park daily low band",
+      "description": "Distribution (median, Q1, Q3) of daily citywide heat and hot water complaints across 2,426 non-gap heat-season days (2016-17 to 2025-26), grouped by 5 degF daily low temperature band.",
+      "path": "derived/temperature_bands.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 441,
+      "hash": "0a964d06d838ffad0aae862ee9f5aaf137f91bf88442154266bda591ccf47e97",
+      "schema": {
+        "fields": [
+          {
+            "name": "low_temp_band_f",
+            "type": "string",
+            "description": "Human-readable 5 degF daily minimum temperature band at Central Park (<10, 10-14, ..., 60-64, 65+)",
+            "unit": "degF"
+          },
+          {
+            "name": "low_temp_key_f",
+            "type": "integer",
+            "description": "Numeric band key used in results.json by_low_5 (5 represents <10 degF; 65 represents >=65 degF)",
+            "unit": "degF"
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Count of non-gap heat-season days in this temperature band across 10 winters",
+            "unit": "days"
+          },
+          {
+            "name": "median_complaints",
+            "type": "number",
+            "description": "Median daily citywide complaints for days in this temperature band",
+            "unit": "complaints/day"
+          },
+          {
+            "name": "q1_complaints",
+            "type": "integer",
+            "description": "25th percentile daily citywide complaints in this temperature band",
+            "unit": "complaints/day"
+          },
+          {
+            "name": "q3_complaints",
+            "type": "integer",
+            "description": "75th percentile daily citywide complaints in this temperature band",
+            "unit": "complaints/day"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cold-day-order",
+      "title": "Boiler-startup decay across cold days at identical 35-44 degF lows",
+      "description": "Daily citywide complaints on 35-44 degF days grouped by the ordinal rank of the cold day (days with daily low < 45 degF counted from Oct 1 of each heat season).",
+      "path": "derived/cold_day_order.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 244,
+      "hash": "f3e75d93515fce9dff9dafdeac4ae8effa11205206d9cf01580fa5fd65f1b613",
+      "schema": {
+        "fields": [
+          {
+            "name": "nth_cold_day_band",
+            "type": "string",
+            "description": "Ordinal rank of the < 45 degF day within its heat season counted from Oct 1 (1-3, 4-10, 11-20, 21-40, 41+)",
+            "unit": "ordinal day band"
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Count of 35-44 degF non-gap days falling in this ordinal cold-day band across 10 winters",
+            "unit": "days"
+          },
+          {
+            "name": "median_complaints",
+            "type": "number",
+            "description": "Median daily citywide complaints on 35-44 degF days in this band",
+            "unit": "complaints/day"
+          },
+          {
+            "name": "q1_complaints",
+            "type": "integer",
+            "description": "25th percentile daily complaints in this band",
+            "unit": "complaints/day"
+          },
+          {
+            "name": "q3_complaints",
+            "type": "integer",
+            "description": "75th percentile daily complaints in this band",
+            "unit": "complaints/day"
+          },
+          {
+            "name": "median_ratio_to_own_midwinter",
+            "type": "number",
+            "description": "Median ratio of each day complaints to that same winter Dec-Feb median at the same 5 degF low band",
+            "unit": "ratio"
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily-temp-complaints",
+      "title": "Daily Central Park low temperature and citywide heat complaints (2,426 days)",
+      "description": "One row per non-gap heat-season day across ten winters (2016-17 to 2025-26), giving Central Park daily low temperature, deduplicated complaint count, and calendar month.",
+      "path": "derived/daily_temp_complaints.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 23568,
+      "hash": "8aaa9a3162f71ae8ff00cf70d061b7c2c749c5bdc7819ed75bd6d92a3b89d19b",
+      "schema": {
+        "fields": [
+          {
+            "name": "daily_low_f",
+            "type": "integer",
+            "description": "Central Park daily minimum temperature (NOAA TMIN)",
+            "unit": "degF"
+          },
+          {
+            "name": "complaints",
+            "type": "integer",
+            "description": "Deduplicated citywide heat and hot water complaints received that day",
+            "unit": "complaints"
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Calendar month number (1-5 for Jan-May, 10-12 for Oct-Dec)",
+            "unit": "month (1-12)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "building-age",
+      "title": "Heat complaints per 100 apartments by building construction era (2025-26)",
+      "description": "Complaint rates and condo/co-op share by PLUTO yearbuilt era across non-NYCHA 3+ unit lots with recorded construction year.",
+      "path": "derived/building_age.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 654,
+      "hash": "65f892453b120a2bfeca1cd3a2357181136922d42256dbf9388a1f9fcb635da1",
+      "schema": {
+        "fields": [
+          {
+            "name": "built_era",
+            "type": "string",
+            "description": "PLUTO yearbuilt decade/era band (before 1900 through 2010 on)",
+            "unit": "construction era"
+          },
+          {
+            "name": "lots",
+            "type": "integer",
+            "description": "Non-NYCHA 3+ unit tax lots in this construction era",
+            "unit": "tax lots"
+          },
+          {
+            "name": "units",
+            "type": "integer",
+            "description": "Total residential units (PLUTO unitsres) in this construction era",
+            "unit": "apartments"
+          },
+          {
+            "name": "complaints_per_100_apts",
+            "type": "number",
+            "description": "Winter 2025-26 complaints per 100 residential apartments",
+            "unit": "complaints/100 apts"
+          },
+          {
+            "name": "pct_lots_any_complaint",
+            "type": "number",
+            "description": "Share of lots in this era with >= 1 complaint in winter 2025-26",
+            "unit": "percent"
+          },
+          {
+            "name": "complaints_per_100_apts_3yr_mean",
+            "type": "number",
+            "description": "3-winter mean (2023-24 to 2025-26) complaints per 100 apartments",
+            "unit": "complaints/100 apts"
+          },
+          {
+            "name": "pct_units_condo_coop",
+            "type": "number",
+            "description": "Share of apartments in condo (class R*) or co-op (classes C6, C8, D0, D4) lots",
+            "unit": "percent"
+          },
+          {
+            "name": "complaints_per_100_apts_excl_condo_coop",
+            "type": "number",
+            "description": "Winter 2025-26 complaints per 100 apartments excluding condo and co-op lots",
+            "unit": "complaints/100 apts"
+          },
+          {
+            "name": "lots_excl_condo_coop",
+            "type": "integer",
+            "description": "Non-NYCHA 3+ unit lots in this era excluding condo and co-op lots",
+            "unit": "tax lots"
+          },
+          {
+            "name": "units_excl_condo_coop",
+            "type": "integer",
+            "description": "Residential units in this era excluding condo and co-op lots",
+            "unit": "apartments"
+          }
+        ]
+      }
+    },
+    {
+      "name": "building-size",
+      "title": "Heat complaints and rate percentiles by building unit-count band (2025-26)",
+      "description": "Winter 2025-26 complaint totals, concentration, and per-apartment rate percentiles across all 171,942 non-NYCHA 3+ unit tax lots grouped by residential unit count.",
+      "path": "derived/building_size.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 622,
+      "hash": "275db6bea5d33fbb978b613d46c49aa021ac70aca4989084e67ac5d12f3995d5",
+      "schema": {
+        "fields": [
+          {
+            "name": "unit_band",
+            "type": "string",
+            "description": "PLUTO residential unit-count band (3-5, 6-19, 20-49, 50-99, 100+)",
+            "unit": "apartments"
+          },
+          {
+            "name": "lots",
+            "type": "integer",
+            "description": "Non-NYCHA tax lots in this unit-count band",
+            "unit": "tax lots"
+          },
+          {
+            "name": "units",
+            "type": "integer",
+            "description": "Total residential units in this unit-count band",
+            "unit": "apartments"
+          },
+          {
+            "name": "complaints",
+            "type": "integer",
+            "description": "Total winter 2025-26 complaints on lots in this size band",
+            "unit": "complaints"
+          },
+          {
+            "name": "pct_lots_any_complaint",
+            "type": "number",
+            "description": "Share of lots in this band with >= 1 complaint in winter 2025-26",
+            "unit": "percent"
+          },
+          {
+            "name": "complaints_per_100_apts",
+            "type": "number",
+            "description": "Winter 2025-26 complaints per 100 apartments in this band",
+            "unit": "complaints/100 apts"
+          },
+          {
+            "name": "top10pct_lots_share_pct",
+            "type": "number",
+            "description": "Share of the band complaints coming from the top 10% of lots in the band",
+            "unit": "percent"
+          },
+          {
+            "name": "top1pct_lots_share_pct",
+            "type": "number",
+            "description": "Share of the band complaints coming from the top 1% of lots in the band",
+            "unit": "percent"
+          },
+          {
+            "name": "rate_p50",
+            "type": "number",
+            "description": "50th percentile (median) complaints per apartment across all lots in the band (zeros included)",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "rate_p75",
+            "type": "number",
+            "description": "75th percentile complaints per apartment across all lots in the band",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "rate_p90",
+            "type": "number",
+            "description": "90th percentile complaints per apartment across all lots in the band",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "rate_p95",
+            "type": "number",
+            "description": "95th percentile complaints per apartment across all lots in the band",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "rate_p99",
+            "type": "number",
+            "description": "99th percentile complaints per apartment across all lots in the band",
+            "unit": "complaints/apartment"
+          },
+          {
+            "name": "pct_lots_rate_ge_0_5",
+            "type": "number",
+            "description": "Share of lots in the band with >= 0.5 complaints per apartment in winter 2025-26",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_lots_rate_ge_1_0",
+            "type": "number",
+            "description": "Share of lots in the band with >= 1.0 complaints per apartment in winter 2025-26",
+            "unit": "percent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "apartments-by-band",
+      "title": "Distinct apartments named and single-caller concentration by complaint band (2023-24 to 2025-26)",
+      "description": "Distinct normalized apartments filing complaints and single-apartment share by lot complaint band for the three post-recording-change winters (2023-24 through 2025-26).",
+      "path": "derived/apartments_by_band.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1549,
+      "hash": "74c5218602c285db3a193086e7e665918dd9229c266736e91c6058bb2f998fe1",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Heat season label (2023-24, 2024-25, 2025-26)",
+            "unit": "heat season"
+          },
+          {
+            "name": "winter_start_year",
+            "type": "integer",
+            "description": "Calendar year in which the Oct 1 heat season starts",
+            "unit": "year"
+          },
+          {
+            "name": "complaint_band",
+            "type": "string",
+            "description": "Lot complaint count band during that winter (1, 2-4, 5-9, 10-24, 25-49, 50+)",
+            "unit": "complaints"
+          },
+          {
+            "name": "lots",
+            "type": "integer",
+            "description": "Complaining tax lots with valid BBL in this winter and complaint band",
+            "unit": "tax lots"
+          },
+          {
+            "name": "median_distinct_apts",
+            "type": "number",
+            "description": "Median number of distinct normalized apartments named per lot",
+            "unit": "apartments"
+          },
+          {
+            "name": "q1_distinct_apts",
+            "type": "integer",
+            "description": "25th percentile of distinct normalized apartments named per lot",
+            "unit": "apartments"
+          },
+          {
+            "name": "q3_distinct_apts",
+            "type": "integer",
+            "description": "75th percentile of distinct normalized apartments named per lot",
+            "unit": "apartments"
+          },
+          {
+            "name": "pct_lots_le_1_apt",
+            "type": "number",
+            "description": "Share of lots with 0 or 1 distinct named apartments",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_lots_lt_3_apts",
+            "type": "number",
+            "description": "Share of lots with fewer than 3 distinct named apartments",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_lots_ge_5_apts",
+            "type": "number",
+            "description": "Share of lots with 5 or more distinct named apartments",
+            "unit": "percent"
+          },
+          {
+            "name": "median_top_apt_share",
+            "type": "number",
+            "description": "Median share of a lot total complaints coming from its single most-frequent apartment",
+            "unit": "proportion (0-1)"
+          },
+          {
+            "name": "pct_lots_one_apt_majority",
+            "type": "number",
+            "description": "Share of lots where a single named apartment accounts for > 50% of complaints",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_complaints_naming_apt",
+            "type": "number",
+            "description": "Share of complaints in this band carrying a normalized apartment label",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_building_wide",
+            "type": "number",
+            "description": "Share of complaints in this band marked BUILDING-WIDE",
+            "unit": "percent"
+          },
+          {
+            "name": "median_share_of_apts_complaining_6plus",
+            "type": "number",
+            "description": "Among 6+ unit non-NYCHA lots in this band, median ratio of distinct complaining apartments to PLUTO unitsres",
+            "unit": "proportion (0-1)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "this-season-2026",
+      "title": "Early 2026-27 season repeat rates by 2025-26 complaint band (Oct 1 - Nov 15, 2026)",
+      "description": "Out-of-sample check of early 2026-27 heat season complaints (Oct 1 through Nov 15, 2026) across all 171,942 non-NYCHA 3+ unit lots grouped by their prior-winter (2025-26) complaint band.",
+      "path": "derived/this_season_2026.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 284,
+      "hash": "ebd62dad38115e16060f2b9391e63f1b0dacd5aa5c4880e0d27af705caad8262",
+      "schema": {
+        "fields": [
+          {
+            "name": "through_date",
+            "type": "date",
+            "description": "Last date included in the early 2026-27 season window (Oct 1 through through_date)",
+            "unit": "ISO-8601 date"
+          },
+          {
+            "name": "prior_winter_complaints_band",
+            "type": "string",
+            "description": "Lot complaint count band in winter 2025-26 (0, 1, 2-4, 5-9, 10-24, 25-49, 50+)",
+            "unit": "complaints"
+          },
+          {
+            "name": "lots",
+            "type": "integer",
+            "description": "Count of non-NYCHA 3+ unit lots in this 2025-26 complaint band",
+            "unit": "tax lots"
+          },
+          {
+            "name": "pct_any_so_far",
+            "type": "number",
+            "description": "Share of lots with >= 1 complaint in Oct 1 - Nov 15, 2026",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_ge5_so_far",
+            "type": "number",
+            "description": "Share of lots with >= 5 complaints in Oct 1 - Nov 15, 2026",
+            "unit": "percent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "codebook",
+      "title": "Column-level data dictionary for all derived CSV tables",
+      "description": "Machine-readable codebook documenting every column, type, unit, definition, and source across the derived CSV files.",
+      "path": "derived/codebook.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 18794,
+      "hash": "0aa9e86884d2afb88b131a88265ffb6d495839fb3beac14b2e6d92c9f088a27f",
+      "schema": {
+        "fields": [
+          {
+            "name": "file",
+            "type": "string",
+            "description": "CSV filename in heat-complaints/derived/"
+          },
+          {
+            "name": "column",
+            "type": "string",
+            "description": "Column header name in the CSV"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Frictionless Table Schema data type (string, integer, number, date)"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Measurement unit or category label"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Plain-English definition of the column"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Upstream public dataset(s) used to compute the column"
+          }
+        ]
+      }
+    },
+    {
+      "name": "results-json",
+      "title": "Full derived aggregates JSON (47 top-level keys)",
+      "description": "Complete derived JSON output produced by analyze.py containing all figures, intermediate robustness checks, and lookup percentiles.",
+      "path": "derived/results.json",
+      "profile": "data-resource",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 87348,
+      "hash": "fa7e47117904a2264061832c8afd6703a81da197f34fd55e460c5dfc6a22130c"
+    }
+  ]
+}
