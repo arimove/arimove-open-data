@@ -1,53 +1,42 @@
 # Arimove Open Data
 
-[![Validate derived data](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml/badge.svg)](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml)
+[![Validate data and scripts](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml/badge.svg)](https://github.com/arimove/arimove-open-data/actions/workflows/validate.yml)
 
-Reproducible analysis scripts, tidy derived CSV/JSON datasets, and charts behind the New York City housing analyses on [arimove.com](https://arimove.com).
-Raw downloads are not stored in this repository; each dataset folder includes a script that fetches the public source files again.
-
-## Datasets
-
-| Dataset | Coverage | Snapshot | Formats | Update cadence | Article & Lookup |
-|---|---|---|---|---|---|
-| [Ten winters of NYC heat and hot water complaints](heat-complaints/) | 2016-17 to 2025-26 | 2026-11-16 | 10 CSVs, JSON, PNG | Annual (post-winter) | [arimove.com/nyc-heat-complaints](https://arimove.com/nyc-heat-complaints) |
+Code and derived datasets behind the New York City housing analyses on [arimove.com](https://arimove.com). Every number starts from public city and federal records, runs on standard-library Python, and ships as flat CSVs you can preview right here on GitHub or load directly into pandas, R, or DuckDB.
 
 ![NYC heat and hot water complaints across ten winters](heat-complaints/charts/ten_winters_trend.png)
 
-*Deduplicated NYC 311/HPD heat and hot water complaints across ten legal heat seasons (Oct 1 to May 31) compared against weather-adjusted expectations from NOAA Central Park temperatures. Full tables, codebook, and methodology live in [`heat-complaints/`](heat-complaints/).*
+## Datasets
+
+| Dataset | Scope | Snapshot | Files | Article & lookup |
+| --- | --- | --- | --- | --- |
+| [**Ten winters of NYC heat and hot water complaints**](heat-complaints/) | 2.45M HPD 311 complaints, 171,942 buildings, 2016-17 to 2025-26 | Nov 16, 2026 | [10 CSVs](heat-complaints/derived/) · [Codebook](heat-complaints/derived/codebook.csv) · [JSON](heat-complaints/derived/results.json) | [arimove.com/nyc-heat-complaints](https://arimove.com/nyc-heat-complaints) |
+
+Raw downloads (~460 MB) are not committed; each folder includes a `fetch.py` script that pulls the original public files again.
 
 ## Quick start
 
-Load any derived CSV directly from GitHub without cloning:
+Read any derived table straight from GitHub without cloning:
 
 ```python
 import pandas as pd
 winters = pd.read_csv("https://raw.githubusercontent.com/arimove/arimove-open-data/main/heat-complaints/derived/winters.csv")
 ```
 
-Run the stdlib validation suite after cloning:
+After cloning, verify every CSV, schema, checksum, and script (no third-party dependencies):
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-## Licensing
+## License, citation, and disclaimers
 
-Code is licensed under the [MIT License](LICENSE). Derived aggregate files (CSV and JSON), package metadata, and charts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE-DATA](LICENSE-DATA)): reuse them anywhere with attribution and a link to the source page.
+- **License:** Scripts are under the [MIT License](LICENSE). Derived tables, package metadata, and charts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([LICENSE-DATA](LICENSE-DATA)) and cover Arimove's compilation only, not underlying public records from [NYC Open Data](https://opendata.cityofnewyork.us/) (HPD, DCP PLUTO) or U.S. federal public-domain weather data from [NOAA NCEI](https://www.ncei.noaa.gov/) (17 U.S.C. § 105).
+- **Citation:** Use GitHub's **Cite this repository** button ([`CITATION.cff`](CITATION.cff)) or credit Arimove alongside NYC HPD (`ygpa-z7cr`, `kj4p-ruqc`), NYC DCP PLUTO (`64uk-42ks`), and NOAA NCEI (`USW00094728`).
+- **Disclaimers:** Provided as-is for general information only, without warranty and not as legal or real estate advice. A 311/HPD heat complaint is an unverified report by a caller, not an HPD inspection finding, code violation, or determination of landlord fault. Arimove is independent (not a broker or law firm) and is not affiliated with or endorsed by the City of New York, HPD, DCP, or NOAA.
 
-Found a mistake? Open an issue or write to hey@arimove.com.
+Found an error? Open an issue or email `hey@arimove.com`.
 
-## How to cite
+---
 
-Use GitHub's "Cite this repository" button (powered by [`CITATION.cff`](CITATION.cff)), or cite as:
-
-> Arimove. (2026). *Arimove Open Data: NYC Housing Datasets* (Version 2026.11.16) [Data set]. GitHub. https://github.com/arimove/arimove-open-data
-
-## Disclaimers
-
-- **Informational only, not legal or real-estate advice.** All scripts and derived figures are provided "as is" without warranty of accuracy, completeness, or fitness for any purpose. Arimove is not a real estate broker or law firm.
-- **Complaints are not verified violations.** A 311/HPD heat or hot water complaint is an unverified report filed by a resident or caller, not an HPD inspection finding, code violation, or legal determination of landlord fault.
-- **Sources and non-endorsement.** Derived from public datasets published via [NYC Open Data](https://opendata.cityofnewyork.us/) (NYC HPD and NYC Department of City Planning PLUTO, subject to NYC.gov / NYC Open Data Terms of Use; submitting agencies remain the authoritative source and update data continuously) and daily weather summaries from [NOAA NCEI](https://www.ncei.noaa.gov/) (U.S. federal public domain, 17 U.S.C. § 105). Arimove is independent and is not affiliated with, sponsored by, or endorsed by the City of New York, HPD, DCP, or NOAA.
-
-## About Arimove
-
-Ari is an AI that does the New York City apartment hunt for a renter: finds places, texts the brokers, and books the viewings. Arimove is not a broker. [arimove.com](https://arimove.com)
+*Published by [Arimove](https://arimove.com), where Ari watches NYC listings, texts brokers, and books apartment viewings (not a broker, no broker fee).*
